@@ -14,6 +14,7 @@ const Package_1 = require("../../models/schema/auth/Package");
 const Errors_1 = require("../../Errors");
 const crypto_1 = __importDefault(require("crypto"));
 const seedTenantRoles_1 = require("../../utils/seedTenantRoles");
+const seedTenantDefaults_1 = require("../../utils/seedTenantDefaults");
 const PleskService_1 = require("../../utils/PleskService");
 const ClientProvisioner_1 = require("../../utils/ClientProvisioner");
 const PleskService_2 = require("../../utils/PleskService");
@@ -147,6 +148,8 @@ exports.createClient = (0, express_async_handler_1.default)(async (req, res) => 
         console.log(`Database ${dbName} created and seeded with compliant superadmin`);
         // Seed default Cashier role for the tenant
         await (0, seedTenantRoles_1.seedTenantCashierRole)(newDbConnection);
+        // Seed default Financial Accounts (Cash, Visa) and Units (Gram, Kilogram, Piece, Liter)
+        await (0, seedTenantDefaults_1.seedTenantDefaults)(newDbConnection);
     }
     catch (error) {
         console.error("Failed to create client database:", error);

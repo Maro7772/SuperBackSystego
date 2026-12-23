@@ -8,6 +8,7 @@ import { PackageModel } from "../../models/schema/auth/Package";
 import { UniqueConstrainError } from "../../Errors";
 import crypto from "crypto";
 import { seedTenantCashierRole } from "../../utils/seedTenantRoles";
+import { seedTenantDefaults } from "../../utils/seedTenantDefaults";
 import {
   deleteSubdomain,
   sanitizeSubdomainName,
@@ -219,6 +220,9 @@ export const createClient = asyncHandler(async (req, res) => {
 
     // Seed default Cashier role for the tenant
     await seedTenantCashierRole(newDbConnection);
+
+    // Seed default Financial Accounts (Cash, Visa) and Units (Gram, Kilogram, Piece, Liter)
+    await seedTenantDefaults(newDbConnection);
   } catch (error: any) {
     console.error("Failed to create client database:", error);
     try {
